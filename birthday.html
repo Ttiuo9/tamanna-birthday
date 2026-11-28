@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Tamanna 💜</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+font-family:Arial,sans-serif;
+text-align:center;
+color:white;
+background:radial-gradient(circle at top,#682b83,#160b2c 70%);
+}
+.card{
+width:90%;max-width:420px;
+padding:30px 20px;
+border:1px solid #ffffff40;
+border-radius:25px;
+background:#ffffff15;
+backdrop-filter:blur(10px);
+box-shadow:0 0 35px #d34cff55;
+z-index:2;
+}
+.cake{font-size:75px;animation:bounce 2s infinite}
+h1{color:#ffb7ed;margin:12px 0;text-shadow:0 0 15px #ff40c8}
+.name{font-size:42px;font-weight:bold;text-shadow:0 0 20px #ff55d9}
+p{margin:18px 0;color:#f5dafa;line-height:1.7}
+button{
+padding:14px 24px;border:0;border-radius:30px;
+background:linear-gradient(90deg,#ff49c6,#9955ff);
+color:white;font-size:16px;font-weight:bold;
+}
+#message{display:none;margin-top:22px;line-height:1.8;color:#ffe1f8}
+.balloon{position:fixed;bottom:-100px;font-size:42px;animation:float 9s linear infinite;z-index:1}
+.confetti{position:fixed;top:-15px;width:9px;height:13px;animation:fall 4s linear forwards;z-index:5}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+@keyframes float{to{transform:translateY(-120vh) rotate(30deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="card">
+<div class="cake">🎂</div>
+<h1>Happy Birthday</h1>
+<div class="name">Tamanna 💜</div>
+<p>Today is all about you! ✨<br>A little surprise made with love.</p>
+
+<button onclick="surprise()">🎁 Open Your Surprise</button>
+
+<div id="message">
+<h2>To My Beautiful Tamanna 💗</h2>
+May your birthday be filled with endless happiness,
+beautiful smiles, and magical moments.
+
+May all your dreams come true,
+and may you always have reasons to smile.
+
+<br><br>
+You are special, today and every day.
+<br><br>
+Happy Birthday, my love! 💜
+<br><br>
+💐💗✨
+</div>
+</div>
+
+<script>
+const emojis=["🎈","🎈","💜","🎈","🎀","🎈"];
+
+emojis.forEach((emoji,i)=>{
+const b=document.createElement("div");
+b.className="balloon";
+b.innerText=emoji;
+b.style.left=(i*17+3)+"%";
+b.style.animationDelay=(i*1.2)+"s";
+document.body.appendChild(b);
+});
+
+function surprise(){
+document.getElementById("message").style.display="block";
+document.querySelector("button").style.display="none";
+
+for(let i=0;i<100;i++){
+const c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=["#ff49c6","#ffd700","#a970ff","#ffffff","#ff7b9c"][Math.floor(Math.random()*5)];
+c.style.animationDelay=Math.random()*2+"s";
+c.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),7000);
+}
+}
+</script>
+</body>
+</html>
+
